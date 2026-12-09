@@ -2,6 +2,12 @@
 
 All notable changes to Soplos Gaming Panel are documented in this file.
 
+## [3.0.0-2] - 2026-12-09
+
+### Fixed
+
+- In virtual machines, with WebKitGTK 2.54 the window showed only the parts that changed, in pieces and flickering. Turning off the DMA-BUF renderer of WebKitGTK, which kept the window from staying blank on virtual GPUs, is what triggers this in 2.54. The renderer now stays on and uses shared memory instead of the graphics card (`WEBKIT_DMABUF_RENDERER_FORCE_SHM`). Either variable set by the user is respected.
+
 ## [3.0.0-1] - 2026-11-27
 
 ### Changed
